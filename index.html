@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,113 +9,419 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --accent-primary: #6366F1;
             --accent-secondary: #06B6D4;
             --accent-gradient: linear-gradient(135deg, #6366F1 0%, #06B6D4 100%);
+            --grid-size: 60px;
+            --glow-intensity: 0.15;
         }
-        
+
         * {
             font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        
+
         body {
             overflow-x: hidden;
             background: #0F172A;
             color: #F1F5F9;
             min-height: 100vh;
+            padding: 0;
         }
-        
+
+        /* Complex Background Animation System */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Dynamic Gradient Mesh */
+        .gradient-mesh {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(99, 102, 241, var(--glow-intensity)) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(6, 182, 212, var(--glow-intensity)) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 60% 60%, rgba(14, 165, 233, 0.08) 0%, transparent 45%);
+            animation: gradientMeshShift 40s ease-in-out infinite;
+            filter: blur(60px);
+            opacity: 0.6;
+        }
+
+        /* Animated Grid Lines */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: var(--grid-size) var(--grid-size);
+            mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+            animation: gridPulse 20s ease-in-out infinite;
+        }
+
+        /* Parallax Layers */
+        .parallax-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .parallax-layer-1 {
+            background:
+                radial-gradient(circle at 15% 85%, rgba(99, 102, 241, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.04) 0%, transparent 50%);
+            transform: translateZ(-200px) scale(1.2);
+            animation: layerFloat1 50s ease-in-out infinite;
+        }
+
+        .parallax-layer-2 {
+            background:
+                radial-gradient(circle at 30% 70%, rgba(139, 92, 246, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 70% 30%, rgba(14, 165, 233, 0.03) 0%, transparent 40%);
+            transform: translateZ(-100px) scale(1.1);
+            animation: layerFloat2 40s ease-in-out infinite;
+        }
+
+        /* Subtle Particles */
+        .particles-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .particle:nth-child(1) {
+            width: 8px;
+            height: 8px;
+            top: 20%;
+            left: 15%;
+            animation: particleFloat 25s ease-in-out infinite;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            width: 6px;
+            height: 6px;
+            top: 70%;
+            left: 80%;
+            animation: particleFloat 30s ease-in-out infinite;
+            animation-delay: 5s;
+        }
+
+        .particle:nth-child(3) {
+            width: 10px;
+            height: 10px;
+            top: 40%;
+            left: 90%;
+            animation: particleFloat 35s ease-in-out infinite;
+            animation-delay: 10s;
+        }
+
+        .particle:nth-child(4) {
+            width: 4px;
+            height: 4px;
+            top: 85%;
+            left: 10%;
+            animation: particleFloat 40s ease-in-out infinite;
+            animation-delay: 15s;
+        }
+
+        .particle:nth-child(5) {
+            width: 7px;
+            height: 7px;
+            top: 60%;
+            left: 5%;
+            animation: particleFloat 45s ease-in-out infinite;
+            animation-delay: 20s;
+        }
+
+        /* Blur Overlay for Depth */
+        .depth-blur {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(80px);
+            -webkit-backdrop-filter: blur(80px);
+            mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+            opacity: 0.3;
+        }
+
+        /* Complex Animations */
+        @keyframes gradientMeshShift {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(2%, 3%) rotate(1deg);
+            }
+
+            50% {
+                transform: translate(-1%, 4%) rotate(-1deg);
+            }
+
+            75% {
+                transform: translate(3%, -2%) rotate(2deg);
+            }
+        }
+
+        @keyframes gridPulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+                background-size: var(--grid-size) var(--grid-size);
+            }
+
+            50% {
+                opacity: 0.6;
+                background-size: calc(var(--grid-size) + 10px) calc(var(--grid-size) + 10px);
+            }
+        }
+
+        @keyframes layerFloat1 {
+
+            0%,
+            100% {
+                transform: translateZ(-200px) scale(1.2) translate(0, 0);
+            }
+
+            33% {
+                transform: translateZ(-200px) scale(1.2) translate(3%, 2%);
+            }
+
+            66% {
+                transform: translateZ(-200px) scale(1.2) translate(-2%, 3%);
+            }
+        }
+
+        @keyframes layerFloat2 {
+
+            0%,
+            100% {
+                transform: translateZ(-100px) scale(1.1) translate(0, 0);
+            }
+
+            33% {
+                transform: translateZ(-100px) scale(1.1) translate(-2%, -1%);
+            }
+
+            66% {
+                transform: translateZ(-100px) scale(1.1) translate(1%, -2%);
+            }
+        }
+
+        @keyframes particleFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.03;
+            }
+
+            25% {
+                transform: translate(20px, -30px) scale(1.1);
+                opacity: 0.05;
+            }
+
+            50% {
+                transform: translate(-15px, 20px) scale(0.9);
+                opacity: 0.02;
+            }
+
+            75% {
+                transform: translate(25px, 15px) scale(1.05);
+                opacity: 0.04;
+            }
+        }
+
+        /* Interactive Elements with Complex Hover Effects */
+        .interactive-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .interactive-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.1),
+                    transparent);
+            transition: left 0.7s ease;
+            z-index: 1;
+        }
+
+        .interactive-card:hover::before {
+            left: 100%;
+        }
+
+        .interactive-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+            mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+        }
+
+        .interactive-card:hover::after {
+            opacity: 0.05;
+        }
+
+        /* Scroll Progress Indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg,
+                    var(--accent-primary) 0%,
+                    var(--accent-secondary) 100%);
+            transform-origin: left;
+            transform: scaleX(0);
+            z-index: 1000;
+            transition: transform 0.1s linear;
+        }
+
         /* Professional Cursor Animation */
         body {
             cursor: url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='6' fill='%236366F1' opacity='0.8'/%3E%3C/svg%3E") 12 12, auto;
         }
-        
-        a, button, .interactive {
+
+        a,
+        button,
+        .interactive {
             cursor: url("data:image/svg+xml,%3Csvg width='32' height='32' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='16' cy='16' r='8' fill='%2306B6D4' opacity='0.8'/%3E%3C/svg%3E") 16 16, pointer;
         }
-        
-        /* Custom Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+
+        /* Ensure content is above background */
+        nav,
+        section,
+        footer {
+            position: relative;
+            z-index: 10;
         }
-        
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-        
-        .animate-fadeInUp {
-            animation: fadeInUp 0.6s ease-out forwards;
-        }
-        
+
+        /* Gradient Text Animation */
         .gradient-text {
             background: var(--accent-gradient);
             background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
-        
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
         .glass-effect {
             background: rgba(30, 41, 59, 0.7);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
+
+        .glass-effect:hover {
+            backdrop-filter: blur(12px);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
         .hover-lift {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
+
         .hover-lift:hover {
             transform: translateY(-4px);
         }
-        
+
         .nav-blur {
             background: rgba(15, 23, 42, 0.95);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
-        
+
         .mobile-menu {
             max-height: 0;
             overflow: hidden;
             transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
+
         .mobile-menu.active {
             max-height: 500px;
         }
-        
+
         .project-card {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
+
         .project-card.hidden {
             display: none;
             opacity: 0;
             transform: scale(0.95);
         }
-        
+
         .project-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
         }
-        
+
         .filter-chip.active {
             background: var(--accent-gradient);
             color: white;
         }
-        
+
         .stat-card::before {
             content: '';
             position: absolute;
@@ -126,54 +433,168 @@
             transform: scaleX(0);
             transition: transform 0.3s ease;
         }
-        
+
         .stat-card:hover::before {
             transform: scaleX(1);
         }
-        
+
         .form-input {
             background: rgba(30, 41, 59, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.1);
             transition: all 0.3s ease;
         }
-        
+
         .form-input:focus {
             border-color: #6366F1;
             box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
             outline: none;
         }
-        
+
         .btn-gradient {
             background: var(--accent-gradient);
             transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
-        
+
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.2),
+                    transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-gradient:hover::before {
+            left: 100%;
+        }
+
         .btn-gradient:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
         }
-        
+
+        /* Proper Padding and Spacing */
+        .container-padded {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container-padded {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container-padded {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .hero-image-container {
                 margin-top: 3rem;
             }
-            
+
             .stats-container {
                 grid-template-columns: 1fr;
                 gap: 1rem;
             }
+
+            .particle {
+                display: none;
+            }
+
+            :root {
+                --grid-size: 40px;
+                --glow-intensity: 0.08;
+            }
+
+            /* Mobile padding adjustments */
+            section {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .container-padded {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container-padded {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+
+        /* Section padding */
+        section {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        /* Ensure content doesn't touch edges */
+        .content-wrapper {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Smooth fade-in for sections */
+        .section-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
-<body class="relative">
+
+<body class="relative content-wrapper">
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Complex Background Animation -->
+    <div class="background-animation">
+        <div class="gradient-mesh"></div>
+        <div class="parallax-layer parallax-layer-1"></div>
+        <div class="parallax-layer parallax-layer-2"></div>
+        <div class="grid-overlay"></div>
+        <div class="particles-container">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="depth-blur"></div>
+    </div>
+
     <!-- SECTION: NAVIGATION -->
     <nav class="sticky top-0 z-50 nav-blur">
-        <div class="container mx-auto px-4 py-4">
+        <div class="container mx-auto container-padded py-4">
             <div class="flex justify-between items-center">
                 <!-- Brand/Logo -->
                 <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold">
+                    <div
+                        class="w-10 h-10 rounded-lg bg-gradient-to-r from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold">
                         C
                     </div>
                     <div>
@@ -187,14 +608,18 @@
                     <a href="#about" class="text-gray-300 hover:text-white transition font-medium">About</a>
                     <a href="#services" class="text-gray-300 hover:text-white transition font-medium">Services</a>
                     <a href="#portfolio" class="text-gray-300 hover:text-white transition font-medium">Portfolio</a>
-                    <a href="#testimonials" class="text-gray-300 hover:text-white transition font-medium">Testimonials</a>
-                    <a href="#contact" class="btn-gradient text-white px-6 py-2.5 rounded-lg font-medium">Start Project</a>
+                    <a href="#testimonials"
+                        class="text-gray-300 hover:text-white transition font-medium">Testimonials</a>
+                    <a href="#contact" class="btn-gradient text-white px-6 py-2.5 rounded-lg font-medium">Start
+                        Project</a>
                 </div>
 
                 <!-- Mobile Menu Toggle -->
-                <button id="mobile-menu-toggle" class="lg:hidden text-gray-300 focus:outline-none" aria-label="Toggle menu" aria-expanded="false">
+                <button id="mobile-menu-toggle" class="lg:hidden text-gray-300 focus:outline-none"
+                    aria-label="Toggle menu" aria-expanded="false">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
                 </button>
             </div>
@@ -203,10 +628,14 @@
             <div id="mobile-menu" class="mobile-menu lg:hidden">
                 <div class="glass-effect mt-4 p-4 rounded-lg space-y-2">
                     <a href="#about" class="block text-gray-300 hover:text-white transition font-medium py-2">About</a>
-                    <a href="#services" class="block text-gray-300 hover:text-white transition font-medium py-2">Services</a>
-                    <a href="#portfolio" class="block text-gray-300 hover:text-white transition font-medium py-2">Portfolio</a>
-                    <a href="#testimonials" class="block text-gray-300 hover:text-white transition font-medium py-2">Testimonials</a>
-                    <a href="#contact" class="block btn-gradient text-white px-6 py-3 rounded-lg font-medium text-center mt-2">
+                    <a href="#services"
+                        class="block text-gray-300 hover:text-white transition font-medium py-2">Services</a>
+                    <a href="#portfolio"
+                        class="block text-gray-300 hover:text-white transition font-medium py-2">Portfolio</a>
+                    <a href="#testimonials"
+                        class="block text-gray-300 hover:text-white transition font-medium py-2">Testimonials</a>
+                    <a href="#contact"
+                        class="block btn-gradient text-white px-6 py-3 rounded-lg font-medium text-center mt-2">
                         Start Project
                     </a>
                 </div>
@@ -215,64 +644,68 @@
     </nav>
 
     <!-- SECTION: HERO -->
-    <section id="about" class="pt-16 pb-24 px-4">
+    <section id="about" class="pt-16 pb-24 container-padded section-fade-in">
         <div class="container mx-auto">
             <div class="flex flex-col lg:flex-row items-center">
                 <!-- Left: Text Content -->
                 <div class="lg:w-1/2 lg:pr-12">
-                    <div class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-900/30 border border-indigo-500/30 text-sm mb-6">
-                        <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                    <div
+                        class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-900/30 border border-indigo-500/30 text-sm mb-6">
+                        <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
                         <span class="text-cyan-300">Available for new projects</span>
                     </div>
-                    
+
                     <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
                         Hi, I'm <span class="gradient-text">Charan</span>
-                        <span class="block text-2xl md:text-3xl text-gray-400 mt-2">Full-Stack Developer & Product Designer</span>
+                        <span class="block text-2xl md:text-3xl text-gray-400 mt-2">Full-Stack Developer & Product
+                            Designer</span>
                     </h1>
-                    
+
                     <p class="text-gray-400 text-lg mb-8 max-w-xl">
-                        I create digital experiences that combine elegant design with robust engineering. With 7+ years of expertise, I help businesses transform ideas into scalable, user-centric products.
+                        I create digital experiences that combine elegant design with robust engineering. With 7+ years
+                        of expertise, I help businesses transform ideas into scalable, user-centric products.
                     </p>
-                    
+
                     <!-- CTA Buttons -->
                     <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 mb-12">
-                        <a href="#contact" class="btn-gradient text-white px-8 py-4 rounded-lg font-medium text-center hover-lift">
+                        <a href="#contact"
+                            class="btn-gradient text-white px-8 py-4 rounded-lg font-medium text-center hover-lift interactive-card">
                             Schedule Discovery Call
                         </a>
-                        <a href="#portfolio" class="glass-effect border border-gray-700 text-white px-8 py-4 rounded-lg font-medium text-center hover:border-cyan-500/50 transition">
+                        <a href="#portfolio"
+                            class="glass-effect border border-gray-700 text-white px-8 py-4 rounded-lg font-medium text-center hover:border-cyan-500/50 transition interactive-card">
                             View Case Studies
                         </a>
                     </div>
-                    
+
                     <!-- Stats Row -->
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <div class="stat-card glass-effect p-4 rounded-lg text-center relative">
+                        <div class="stat-card glass-effect p-4 rounded-lg text-center relative interactive-card">
                             <div class="text-2xl font-bold text-white mb-1">120+</div>
                             <div class="text-gray-400 text-sm">Projects</div>
                         </div>
-                        <div class="stat-card glass-effect p-4 rounded-lg text-center relative">
+                        <div class="stat-card glass-effect p-4 rounded-lg text-center relative interactive-card">
                             <div class="text-2xl font-bold text-white mb-1">45+</div>
                             <div class="text-gray-400 text-sm">Clients</div>
                         </div>
-                        <div class="stat-card glass-effect p-4 rounded-lg text-center relative">
+                        <div class="stat-card glass-effect p-4 rounded-lg text-center relative interactive-card">
                             <div class="text-2xl font-bold text-white mb-1">7+</div>
                             <div class="text-gray-400 text-sm">Years</div>
                         </div>
-                        <div class="stat-card glass-effect p-4 rounded-lg text-center relative">
+                        <div class="stat-card glass-effect p-4 rounded-lg text-center relative interactive-card">
                             <div class="text-2xl font-bold text-white mb-1">98%</div>
                             <div class="text-gray-400 text-sm">Satisfaction</div>
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Right: Hero Image/Visual -->
                 <div class="lg:w-1/2 mt-16 lg:mt-0 hero-image-container">
                     <div class="relative max-w-lg mx-auto">
                         <!-- Main Image Container -->
-                        <div class="glass-effect rounded-2xl p-6 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
-                                 alt="Charan - Full-Stack Developer" 
-                                 class="rounded-xl w-full h-auto">
+                        <div class="glass-effect rounded-2xl p-6 overflow-hidden interactive-card">
+                            <img src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                                alt="Charan - Full-Stack Developer" class="rounded-xl w-full h-auto">
                         </div>
                     </div>
                 </div>
@@ -281,63 +714,68 @@
     </section>
 
     <!-- SECTION: SERVICES -->
-    <section id="services" class="py-20 px-4 bg-gray-900/30">
-        <div class="container mx-auto">
+    <section id="services" class="py-20 bg-gray-900/30 section-fade-in">
+        <div class="container mx-auto container-padded">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold mb-6">Services I Provide</h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">End-to-end digital product development with a focus on innovation, scalability, and exceptional user experience.</p>
+                <p class="text-gray-400 max-w-2xl mx-auto">End-to-end digital product development with a focus on
+                    innovation, scalability, and exceptional user experience.</p>
             </div>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Service 1 -->
-                <div class="glass-effect rounded-xl p-6 hover-lift">
+                <div class="glass-effect rounded-xl p-6 hover-lift interactive-card">
                     <div class="w-12 h-12 rounded-lg bg-indigo-900/50 flex items-center justify-center mb-4">
                         <i class="fas fa-code text-xl text-indigo-400"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Full-Stack Development</h3>
-                    <p class="text-gray-400 mb-4">Custom web applications using React, Node.js, Python, and cloud infrastructure.</p>
+                    <p class="text-gray-400 mb-4">Custom web applications using React, Node.js, Python, and cloud
+                        infrastructure.</p>
                     <div class="flex flex-wrap gap-2">
                         <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">React</span>
                         <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">Node.js</span>
                         <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">AWS</span>
                     </div>
                 </div>
-                
+
                 <!-- Service 2 -->
-                <div class="glass-effect rounded-xl p-6 hover-lift">
+                <div class="glass-effect rounded-xl p-6 hover-lift interactive-card">
                     <div class="w-12 h-12 rounded-lg bg-cyan-900/50 flex items-center justify-center mb-4">
                         <i class="fas fa-paint-brush text-xl text-cyan-400"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">UI/UX Design</h3>
-                    <p class="text-gray-400 mb-4">User-centered design with interactive prototypes and comprehensive user testing.</p>
+                    <p class="text-gray-400 mb-4">User-centered design with interactive prototypes and comprehensive
+                        user testing.</p>
                     <div class="flex flex-wrap gap-2">
                         <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">Figma</span>
                         <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">Prototyping</span>
                         <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">User Research</span>
                     </div>
                 </div>
-                
+
                 <!-- Service 3 -->
-                <div class="glass-effect rounded-xl p-6 hover-lift">
+                <div class="glass-effect rounded-xl p-6 hover-lift interactive-card">
                     <div class="w-12 h-12 rounded-lg bg-purple-900/50 flex items-center justify-center mb-4">
                         <i class="fas fa-chart-line text-xl text-purple-400"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Product Strategy</h3>
-                    <p class="text-gray-400 mb-4">From concept to launch, defining product vision, roadmap, and success metrics.</p>
+                    <p class="text-gray-400 mb-4">From concept to launch, defining product vision, roadmap, and success
+                        metrics.</p>
                     <div class="flex flex-wrap gap-2">
                         <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">Roadmapping</span>
                         <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">MVP Planning</span>
                         <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">Analytics</span>
                     </div>
                 </div>
-                
+
                 <!-- Service 4 -->
-                <div class="glass-effect rounded-xl p-6 hover-lift">
+                <div class="glass-effect rounded-xl p-6 hover-lift interactive-card">
                     <div class="w-12 h-12 rounded-lg bg-green-900/50 flex items-center justify-center mb-4">
                         <i class="fas fa-mobile-alt text-xl text-green-400"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Mobile Development</h3>
-                    <p class="text-gray-400 mb-4">Cross-platform mobile applications with native performance and seamless UX.</p>
+                    <p class="text-gray-400 mb-4">Cross-platform mobile applications with native performance and
+                        seamless UX.</p>
                     <div class="flex flex-wrap gap-2">
                         <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">React Native</span>
                         <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">Flutter</span>
@@ -349,31 +787,40 @@
     </section>
 
     <!-- SECTION: PORTFOLIO -->
-    <section id="portfolio" class="py-20 px-4">
-        <div class="container mx-auto">
+    <section id="portfolio" class="py-20 section-fade-in">
+        <div class="container mx-auto container-padded">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold mb-6">Featured Work</h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">A selection of projects where design meets technology to solve real-world problems.</p>
+                <p class="text-gray-400 max-w-2xl mx-auto">A selection of projects where design meets technology to
+                    solve real-world problems.</p>
             </div>
-            
+
             <!-- Filter Chips -->
             <div class="flex flex-wrap justify-center gap-2 mb-12">
-                <button class="filter-chip px-4 py-2 rounded-lg glass-effect text-gray-300 font-medium hover:text-white transition active" data-filter="all">All Projects</button>
-                <button class="filter-chip px-4 py-2 rounded-lg glass-effect text-gray-300 font-medium hover:text-white transition" data-filter="web">Web Apps</button>
-                <button class="filter-chip px-4 py-2 rounded-lg glass-effect text-gray-300 font-medium hover:text-white transition" data-filter="mobile">Mobile Apps</button>
-                <button class="filter-chip px-4 py-2 rounded-lg glass-effect text-gray-300 font-medium hover:text-white transition" data-filter="design">UI/UX Design</button>
+                <button
+                    class="filter-chip px-4 py-2 rounded-lg glass-effect text-gray-300 font-medium hover:text-white transition active"
+                    data-filter="all">All Projects</button>
+                <button
+                    class="filter-chip px-4 py-2 rounded-lg glass-effect text-gray-300 font-medium hover:text-white transition"
+                    data-filter="web">Web Apps</button>
+                <button
+                    class="filter-chip px-4 py-2 rounded-lg glass-effect text-gray-300 font-medium hover:text-white transition"
+                    data-filter="mobile">Mobile Apps</button>
+                <button
+                    class="filter-chip px-4 py-2 rounded-lg glass-effect text-gray-300 font-medium hover:text-white transition"
+                    data-filter="design">UI/UX Design</button>
             </div>
-            
+
             <!-- Portfolio Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Project 1 -->
-                <div class="project-card glass-effect rounded-xl overflow-hidden" data-category="web">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                         alt="AI Analytics Platform" 
-                         class="w-full h-48 object-cover">
+                <div class="project-card glass-effect rounded-xl overflow-hidden interactive-card" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="AI Analytics Platform" class="w-full h-48 object-cover">
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-white mb-2">NexusAI Analytics</h3>
-                        <p class="text-gray-400 mb-4">Enterprise AI platform for predictive analytics and business intelligence.</p>
+                        <p class="text-gray-400 mb-4">Enterprise AI platform for predictive analytics and business
+                            intelligence.</p>
                         <div class="flex flex-wrap gap-2 mb-4">
                             <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">React</span>
                             <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">Python</span>
@@ -384,15 +831,15 @@
                         </a>
                     </div>
                 </div>
-                
+
                 <!-- Project 2 -->
-                <div class="project-card glass-effect rounded-xl overflow-hidden" data-category="web">
-                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                         alt="FinTech Dashboard" 
-                         class="w-full h-48 object-cover">
+                <div class="project-card glass-effect rounded-xl overflow-hidden interactive-card" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="FinTech Dashboard" class="w-full h-48 object-cover">
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-white mb-2">Quantum Finance</h3>
-                        <p class="text-gray-400 mb-4">Financial dashboard for portfolio management with real-time data visualization.</p>
+                        <p class="text-gray-400 mb-4">Financial dashboard for portfolio management with real-time data
+                            visualization.</p>
                         <div class="flex flex-wrap gap-2 mb-4">
                             <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">Vue.js</span>
                             <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">Node.js</span>
@@ -403,15 +850,16 @@
                         </a>
                     </div>
                 </div>
-                
+
                 <!-- Project 3 -->
-                <div class="project-card glass-effect rounded-xl overflow-hidden" data-category="mobile">
-                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                         alt="Fitness App" 
-                         class="w-full h-48 object-cover">
+                <div class="project-card glass-effect rounded-xl overflow-hidden interactive-card"
+                    data-category="mobile">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Fitness App" class="w-full h-48 object-cover">
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-white mb-2">FitAI Trainer</h3>
-                        <p class="text-gray-400 mb-4">AI-powered fitness app with personalized workout plans and progress tracking.</p>
+                        <p class="text-gray-400 mb-4">AI-powered fitness app with personalized workout plans and
+                            progress tracking.</p>
                         <div class="flex flex-wrap gap-2 mb-4">
                             <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">React Native</span>
                             <span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded">Firebase</span>
@@ -427,18 +875,20 @@
     </section>
 
     <!-- SECTION: TESTIMONIALS -->
-    <section id="testimonials" class="py-20 px-4 bg-gray-900/30">
-        <div class="container mx-auto">
+    <section id="testimonials" class="py-20 bg-gray-900/30 section-fade-in">
+        <div class="container mx-auto container-padded">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold mb-6">Client Testimonials</h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">What founders, CEOs, and product leaders have to say about working with me.</p>
+                <p class="text-gray-400 max-w-2xl mx-auto">What founders, CEOs, and product leaders have to say about
+                    working with me.</p>
             </div>
-            
+
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- Testimonial 1 -->
-                <div class="glass-effect rounded-xl p-6">
+                <div class="glass-effect rounded-xl p-6 interactive-card">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold mr-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold mr-4">
                             AS
                         </div>
                         <div>
@@ -446,13 +896,15 @@
                             <p class="text-cyan-400 text-sm">CEO, TechNova Inc.</p>
                         </div>
                     </div>
-                    <p class="text-gray-300 italic">"Working with Charan was transformative for our startup. He delivered a flawless product and provided strategic insights that helped us secure funding."</p>
+                    <p class="text-gray-300 italic">"Working with Charan was transformative for our startup. He
+                        delivered a flawless product and provided strategic insights that helped us secure funding."</p>
                 </div>
-                
+
                 <!-- Testimonial 2 -->
-                <div class="glass-effect rounded-xl p-6">
+                <div class="glass-effect rounded-xl p-6 interactive-card">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-600 to-green-500 flex items-center justify-center text-white font-bold mr-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-600 to-green-500 flex items-center justify-center text-white font-bold mr-4">
                             MK
                         </div>
                         <div>
@@ -460,73 +912,82 @@
                             <p class="text-cyan-400 text-sm">Product Lead, FinTech Global</p>
                         </div>
                     </div>
-                    <p class="text-gray-300 italic">"Charan rebuilt our legacy platform with modern architecture. The new system handles 10x more traffic with 60% reduced latency. Exceptional work."</p>
+                    <p class="text-gray-300 italic">"Charan rebuilt our legacy platform with modern architecture. The
+                        new system handles 10x more traffic with 60% reduced latency. Exceptional work."</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- SECTION: CONTACT -->
-    <section id="contact" class="py-20 px-4">
-        <div class="container mx-auto max-w-4xl">
+    <section id="contact" class="py-20 section-fade-in">
+        <div class="container mx-auto container-padded max-w-4xl">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold mb-6">Let's Work Together</h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">Have a project in mind? I'd love to hear about it. Send me a message and I'll get back to you within 24 hours.</p>
+                <p class="text-gray-400 max-w-2xl mx-auto">Have a project in mind? I'd love to hear about it. Send me a
+                    message and I'll get back to you within 24 hours.</p>
             </div>
-            
+
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Contact Info -->
                 <div class="lg:col-span-1">
-                    <div class="glass-effect rounded-xl p-6">
+                    <div class="glass-effect rounded-xl p-6 interactive-card">
                         <h3 class="text-xl font-bold text-white mb-6">Get In Touch</h3>
-                        
+
                         <div class="space-y-6">
                             <div class="flex items-start">
-                                <div class="w-10 h-10 rounded-lg bg-indigo-900/50 flex items-center justify-center mr-4">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-indigo-900/50 flex items-center justify-center mr-4">
                                     <i class="fas fa-envelope text-indigo-400"></i>
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-white mb-1">Email</h4>
-                                    <a href="mailto:hello@charan.dev" class="text-cyan-400 hover:text-cyan-300 transition">hello@charan.dev</a>
+                                    <a href="mailto:hello@charan.dev"
+                                        class="text-cyan-400 hover:text-cyan-300 transition">hello@charan.dev</a>
                                 </div>
                             </div>
-                            
+
                             <div class="flex items-start">
                                 <div class="w-10 h-10 rounded-lg bg-cyan-900/50 flex items-center justify-center mr-4">
                                     <i class="fas fa-calendar-alt text-cyan-400"></i>
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-white mb-1">Schedule a Call</h4>
-                                    <a href="https://calendly.com/charan" target="_blank" class="text-cyan-400 hover:text-cyan-300 transition">calendly.com/charan</a>
+                                    <a href="https://calendly.com/charan" target="_blank"
+                                        class="text-cyan-400 hover:text-cyan-300 transition">calendly.com/charan</a>
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!-- Social Links -->
                         <div class="mt-8">
                             <h4 class="font-bold text-white mb-4">Connect</h4>
                             <div class="flex space-x-3">
-                                <a href="#" class="w-10 h-10 rounded-lg glass-effect flex items-center justify-center text-gray-300 hover:text-white hover:bg-indigo-900/30 transition">
+                                <a href="#"
+                                    class="w-10 h-10 rounded-lg glass-effect flex items-center justify-center text-gray-300 hover:text-white hover:bg-indigo-900/30 transition interactive">
                                     <i class="fab fa-github"></i>
                                 </a>
-                                <a href="#" class="w-10 h-10 rounded-lg glass-effect flex items-center justify-center text-gray-300 hover:text-white hover:bg-blue-900/30 transition">
+                                <a href="#"
+                                    class="w-10 h-10 rounded-lg glass-effect flex items-center justify-center text-gray-300 hover:text-white hover:bg-blue-900/30 transition interactive">
                                     <i class="fab fa-linkedin-in"></i>
                                 </a>
-                                <a href="#" class="w-10 h-10 rounded-lg glass-effect flex items-center justify-center text-gray-300 hover:text-white hover:bg-purple-900/30 transition">
+                                <a href="#"
+                                    class="w-10 h-10 rounded-lg glass-effect flex items-center justify-center text-gray-300 hover:text-white hover:bg-purple-900/30 transition interactive">
                                     <i class="fab fa-dribbble"></i>
                                 </a>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Contact Form -->
                 <div class="lg:col-span-2">
-                    <div class="glass-effect rounded-xl p-6">
+                    <div class="glass-effect rounded-xl p-6 interactive-card">
                         <h3 class="text-xl font-bold text-white mb-6">Send a Message</h3>
-                        
+
                         <!-- Success Message -->
-                        <div id="form-success" class="bg-green-900/30 border border-green-500/30 text-green-300 px-6 py-4 rounded-lg mb-6 hidden">
+                        <div id="form-success"
+                            class="bg-green-900/30 border border-green-500/30 text-green-300 px-6 py-4 rounded-lg mb-6 hidden">
                             <div class="flex items-center">
                                 <i class="fas fa-check-circle mr-3"></i>
                                 <div>
@@ -535,39 +996,44 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <form id="contact-form" class="space-y-6" novalidate>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label for="name" class="block text-gray-300 font-medium mb-2">Your Name *</label>
-                                    <input type="text" id="name" name="name" required 
-                                           class="w-full form-input px-4 py-3 rounded-lg">
-                                    <div class="text-red-400 text-sm mt-2 hidden" id="name-error">Please enter your name</div>
+                                    <input type="text" id="name" name="name" required
+                                        class="w-full form-input px-4 py-3 rounded-lg">
+                                    <div class="text-red-400 text-sm mt-2 hidden" id="name-error">Please enter your name
+                                    </div>
                                 </div>
-                                
+
                                 <div>
-                                    <label for="email" class="block text-gray-300 font-medium mb-2">Email Address *</label>
-                                    <input type="email" id="email" name="email" required 
-                                           class="w-full form-input px-4 py-3 rounded-lg">
-                                    <div class="text-red-400 text-sm mt-2 hidden" id="email-error">Please enter a valid email</div>
+                                    <label for="email" class="block text-gray-300 font-medium mb-2">Email Address
+                                        *</label>
+                                    <input type="email" id="email" name="email" required
+                                        class="w-full form-input px-4 py-3 rounded-lg">
+                                    <div class="text-red-400 text-sm mt-2 hidden" id="email-error">Please enter a valid
+                                        email</div>
                                 </div>
                             </div>
-                            
+
                             <div>
                                 <label for="subject" class="block text-gray-300 font-medium mb-2">Subject</label>
                                 <input type="text" id="subject" name="subject"
-                                       class="w-full form-input px-4 py-3 rounded-lg">
+                                    class="w-full form-input px-4 py-3 rounded-lg">
                             </div>
-                            
+
                             <div>
                                 <label for="message" class="block text-gray-300 font-medium mb-2">Message *</label>
-                                <textarea id="message" name="message" rows="4" required 
-                                          class="w-full form-input px-4 py-3 rounded-lg" 
-                                          placeholder="Tell me about your project..."></textarea>
-                                <div class="text-red-400 text-sm mt-2 hidden" id="message-error">Please enter your message</div>
+                                <textarea id="message" name="message" rows="4" required
+                                    class="w-full form-input px-4 py-3 rounded-lg"
+                                    placeholder="Tell me about your project..."></textarea>
+                                <div class="text-red-400 text-sm mt-2 hidden" id="message-error">Please enter your
+                                    message</div>
                             </div>
-                            
-                            <button type="submit" class="btn-gradient text-white px-8 py-3 rounded-lg font-medium w-full">
+
+                            <button type="submit"
+                                class="btn-gradient text-white px-8 py-3 rounded-lg font-medium w-full interactive">
                                 Send Message
                             </button>
                         </form>
@@ -578,13 +1044,14 @@
     </section>
 
     <!-- SECTION: FOOTER -->
-    <footer class="border-t border-gray-800/50 py-12 px-4">
-        <div class="container mx-auto">
+    <footer class="border-t border-gray-800/50 py-12">
+        <div class="container mx-auto container-padded">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
                 <!-- Brand -->
                 <div class="md:col-span-2">
                     <div class="flex items-center mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold mr-4">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-gradient-to-r from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold mr-4">
                             C
                         </div>
                         <div>
@@ -596,7 +1063,7 @@
                         Crafting digital experiences that drive growth and innovation.
                     </p>
                 </div>
-                
+
                 <!-- Quick Links -->
                 <div>
                     <h3 class="font-bold text-white mb-4">Quick Links</h3>
@@ -607,7 +1074,7 @@
                         <li><a href="#contact" class="text-gray-500 hover:text-cyan-400 transition">Contact</a></li>
                     </ul>
                 </div>
-                
+
                 <!-- Services -->
                 <div>
                     <h3 class="font-bold text-white mb-4">Services</h3>
@@ -619,7 +1086,7 @@
                     </ul>
                 </div>
             </div>
-            
+
             <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
                 <p>&copy; <span id="current-year">2024</span> Charan. All rights reserved.</p>
             </div>
@@ -630,16 +1097,25 @@
     <script>
         // Set current year in footer
         document.getElementById('current-year').textContent = new Date().getFullYear();
-        
+
+        // Scroll Progress Indicator
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = scrollTop / scrollHeight;
+            scrollProgress.style.transform = `scaleX(${scrollPercent})`;
+        });
+
         // Mobile menu toggle
         const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
         const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuToggle.addEventListener('click', function() {
+
+        mobileMenuToggle.addEventListener('click', function () {
             const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
             mobileMenuToggle.setAttribute('aria-expanded', !isExpanded);
             mobileMenu.classList.toggle('active');
-            
+
             // Change icon
             const icon = mobileMenuToggle.querySelector('svg');
             if (!isExpanded) {
@@ -648,20 +1124,20 @@
                 icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
             }
         });
-        
+
         // Portfolio filtering
         const filterChips = document.querySelectorAll('.filter-chip');
         const projectCards = document.querySelectorAll('.project-card');
-        
+
         filterChips.forEach(chip => {
-            chip.addEventListener('click', function() {
+            chip.addEventListener('click', function () {
                 // Update active chip
                 filterChips.forEach(c => c.classList.remove('active'));
                 this.classList.add('active');
-                
+
                 // Filter projects
                 const filter = this.getAttribute('data-filter');
-                
+
                 projectCards.forEach(card => {
                     if (filter === 'all' || card.getAttribute('data-category') === filter) {
                         card.classList.remove('hidden');
@@ -671,74 +1147,74 @@
                 });
             });
         });
-        
+
         // Contact form validation and submission
         const contactForm = document.getElementById('contact-form');
         const formSuccess = document.getElementById('form-success');
-        
-        contactForm.addEventListener('submit', function(e) {
+
+        contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            
+
             // Reset previous errors
             const errorElements = document.querySelectorAll('[id$="-error"]');
             errorElements.forEach(el => el.classList.add('hidden'));
-            
+
             // Validate form
             let isValid = true;
             const name = document.getElementById('name');
             const email = document.getElementById('email');
             const message = document.getElementById('message');
-            
+
             if (!name.value.trim()) {
                 document.getElementById('name-error').classList.remove('hidden');
                 isValid = false;
             }
-            
+
             if (!email.value.trim() || !isValidEmail(email.value)) {
                 document.getElementById('email-error').classList.remove('hidden');
                 isValid = false;
             }
-            
+
             if (!message.value.trim()) {
                 document.getElementById('message-error').classList.remove('hidden');
                 isValid = false;
             }
-            
+
             // If valid, simulate submission
             if (isValid) {
                 formSuccess.classList.remove('hidden');
                 contactForm.reset();
-                
+
                 // Hide success message after 5 seconds
                 setTimeout(() => {
                     formSuccess.classList.add('hidden');
                 }, 5000);
             }
         });
-        
+
         function isValidEmail(email) {
             const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             return re.test(email);
         }
-        
+
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
+            anchor.addEventListener('click', function (e) {
                 const href = this.getAttribute('href');
-                
+
                 if (href === '#') return;
-                
+
                 e.preventDefault();
-                
+
                 const targetId = href.substring(1);
                 const targetElement = document.getElementById(targetId);
-                
+
                 if (targetElement) {
                     // Close mobile menu if open
                     if (mobileMenu.classList.contains('active')) {
                         mobileMenuToggle.click();
                     }
-                    
+
                     window.scrollTo({
                         top: targetElement.offsetTop - 80,
                         behavior: 'smooth'
@@ -746,6 +1222,37 @@
                 }
             });
         });
+
+        // Interactive element hover effects
+        document.querySelectorAll('.interactive-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-6px) scale(1.02)';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Section fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
     </script>
 </body>
+
 </html>
